@@ -1,0 +1,894 @@
+ÿØÿÛ«schematic
+  «component (0,200) 0 0
+    «symbol
+      «type: X»
+      «description: Machine generated symbol for UC3843A»
+      «library file: |.SUBCKT UC3843A COMP FB CS RTCT GND OUT VCC VREF\nX1 VCC GND VREF SVCC UVLO\nX2 CLK RTCT VREF GND OSC3845\nX3 VREF FB COMP GND SVCC AMP3845\nX4 5 VCC GND OUT OUT3845\nE1 1 GND VALUE {IF(V(CS,GND)>V(8,GND),5,0)}\nE2 13 GND VALUE {V(VREF,GND)/4}\nR1 CS 13 1MEG\nX5 1 2 GND DELAY5 PARAMS:DELAY=150n\nR2 3 4 30k\nR3 4 GND 15k\nE3 8 GND VALUE {IF(V(4,GND)>1,1,V(4,GND))}\nV1 COMP 9 1\nD1 9 3 DX\nX6 CLK1 VREF 2 GND 6 7 GND DFFSR5\nX7 CLK CLK1 GND DELAY5 PARAMS:DELAY=70n\nE5 5 GND VALUE {IF(V(VREF,GND)>2.5&V(7,GND)>2.5&V(CLK,GND)>2.5,5,0)}\n.MODEL DX D\n.ENDS UC3843A\n.SUBCKT DFFSR5 CLK D R S QB Q GND\nX1 CLK CLKD GND INV_DELAY5 PARAMS:DELAY=20n\nX2 CLK CLKD CLKI GND AND25\nGQ GND QINT VALUE {IF(V(S,GND)>2.5,5,IF(V(R,GND)>2.5,-5,IF(V(CLKI,GND)>2.5,IF(V(D,GND)>2.5,5,-5),0)))}\nCQ QINT GND 1n\nRQ QINT GND 1G\nD1 QINT MY5 DLIM\nV1 MY5 GND 5\nD2 MY0 QINT DLIM\nV2 MY0 GND 0\nEQ Qqq GND QINT GND 1\nX3 Qqq Qqd GND DELAY5 PARAMS:DELAY=30n\nRQq Qqd Q 1\nL1 Qqd Q 1n\nEQb Qbr GND VALUE {IF(V(Q,GND)>2.5,0,5)}\nRQb Qbr Qb 1\nL2 Qbr Qb 1n\nR1 CLK GND 1G\nR2 D GND 1G\nR3 R GND 1G\nR4 S GND 1G\n.IC V(QINT) 0\n.MODEL DLIM D(IS=1E-16 TT=10p Rs=0.05 N=.1)\n.ENDS DFFSR5\n.SUBCKT INV_DELAY5 A Y GND PARAMS: DELAY=10n\nE1 Y1 GND VALUE {IF(V(A,GND)>2.5,5,0)}\nR1 Y1 Y2 1\nR3 A GND 1G\nC1 Y2 GND {DELAY*1.3}\nE2 Y3 GND VALUE {IF(V(Y2,GND)>2.5,0,5)}\nR2 Y3 Y 1\nL1 Y3 Y 1n\n.ENDS INV_DELAY5\n.SUBCKT AND25 A B Y GND\nE1 Y1 GND VALUE {IF(V(A,GND)>2.5&V(B,GND)>2.5,5,0)}\nR1 A GND 1G\nR2 B GND 1G\nR3 Y1 Y 1\nL1 Y1 Y 1n\n.ENDS AND25\n.SUBCKT DELAY5 A Y GND PARAMS: DELAY = 10n\nE1 Y1 GND VALUE {IF(V(A,GND)>2.5,5,0)}\nR1 Y1 Y2 1\nC1 Y2 GND {DELAY*1.3}\nE2 Y3 GND VALUE {IF(V(Y2,GND)>2.5,5,0)}\nR2 A GND 1G\nR3 Y3 Y 1\nL1 Y3 Y 1n\n.ENDS DELAY5\n.SUBCKT OUT3845 IN VCC GND OUT\nX1 VCC 8 IG PARAMS:I1=100u\nD1 8 VCC DMOD\nD2 OUT 8 DMOD\nQ1 8 1 9 QIN\nQ2 OUT 9 GND QMOD\nQ3 VCC 8 6 QMOD\nI1 GND 1 0.9m\nR1 IN 2 10k\nQ4 1 2 GND QIN\nQ5 VCC 6 OUT QMOD2\nC1 OUT GND 150p\n.MODEL QMOD NPN(RC=1.5 RE=.5 RB=100 IKF=0.5 CJC=0.4p)\n.MODEL QMOD2 NPN(TF=400p TR=400p)\n.MODEL QIN NPN(BF=100 BR=2 IS=1E-16 VAF=50 CJE=1.5p CJC=.15p TR=1n TF=4n)\n.MODEL DMOD D(RS=1 IS=0.4u)\n.ENDS OUT3845\n.SUBCKT AMP3845 VREF VFB COMP GND VCC\nR1 1 VREF 100k\nR2 1 GND 100k\nR3 6 GND 300MEG\nC1 6 GND 12p\nE1 5 GND 6 GND 1\nE2 7 GND 1 GND 1\nR4 VFB 7 10MEG\nX1 VCC COMP IG PARAMS:I1=800u\nR6 GND 3 300\nQ1 GND 4 COMP PNP\nX2 4 GND IG PARAMS:I1=68u\nD1 3 4 DX\nD2 GND 6 DZ\nL1 2 3 10u\nC2 3 GND 200p\nR9 5 2 5\nC5 2 GND 20n\nG1 GND 6 1 VFB 100u\n.MODEL PNP PNP(IS=1E-14 BF=126)\n.MODEL DZ D(RS=10 BV=7.5 IBV=.01)\n.MODEL DX D\n.ENDS AMP3845\n.SUBCKT OSC3845 CLK RTCT VREF GND\nS1 CLK GND RTCT GND SWOSC\nG1 1 GND VALUE {IF(V(CLK,GND)<2.5 & V(VREF,GND)>2.5,8.3m,0)}\nL1 1 RTCT 1n\nR1 1 RTCT 1k\nR2 CLK VREF 100k\n.MODEL SWOSC VSWITCH(RON=1 ROFF=10MEG VT=1.85 VH=0.85)\n.ENDS OSC3845\n.SUBCKT UVLO VCC GND VREF SVCC\nS1 VCC SVCC VCC GND SWUVLO\nR1 SVCC GND 1MEG\nX1 VCC GND IG PARAMS:I1=200u\nR2 VREF GND 534\nX2 SVCC VREF GND REF5\nD1 VREF VCC DSUB\n.MODEL DSUB D(IS=1E-16 RS=10m)\n.MODEL SWUVLO VSWITCH (RON=10m ROFF=5MEG VT=8.0 VH=0.4)\n.ENDS UVLO\n.SUBCKT REF5 IN OUT GND\nR1 1 2 10\nC1 0 3 1n\nE1 4 GND VALUE {V(5,GND)*(ABS(V(OUT,GND))+1e-6)/(ABS(V(16,GND))+1e-6)}\nC2 0 5 1n\nR2 GND 5 1G\nV2 6 GND {REF}\nE3 7 0 VALUE {MIN(V(3),MAX(V(IN)-V(8),0))}\nE4 8 0 TABLE {V(LOAD,0)}((1m,1.5)(40m,1.7)(70m,1.9)(100m,2.1))\nR3 7 12 10\nR4 6 5 333.3\nC3 0 12 1n\nR5 GND 3 1G\nR6 4 3 10\nR7 GND IN 1E6\nF1 IN 2 V1 1\nV1 14 15 0\nC4 0 2 1n\nR8 14 2 {ROUT}\nE5 1 0 VALUE {{MIN(V(13),(V(15)+(ILIM*ROUT)))}}\nE6 LOAD 0 VALUE {I(V3)}\nR9 12 13 1k\nR10 GND 16 30k\nC5 13 IN 12.2p\nR11 16 OUT 270k\nC6 13 12 31.8p\nV3 15 OUT 0Vdc\n.PARAM ILIM=150m ROUT=50m REF=0.4996\n.ENDS REF5\n.SUBCKT IG 1 2 PARAMS: I1=100u\nG1 1 2 Value {LIMIT(V(1,2)*2*{I1},0,{I1})}\n.ENDS IG»
+      «shorted pins: false»
+      «rect (-700,-800) (700,800) 0 0 0 0xff0000 0x4000000 -1 0 -1»
+      «text (0,166) 1 15 0 0x1000000 -1 -1 "U1"»
+      «text (0,-16) 1 15 0 0x1000000 -1 -1 "UC3843A"»
+      «pin (700,-600) (-60,0) 1 11 0 0x0 -1 "COMP"»
+      «pin (700,-200) (-50,0) 1 11 0 0x0 -1 "FB"»
+      «pin (700,200) (-40,10) 1 11 0 0x0 -1 "CS"»
+      «pin (-700,-300) (50,0) 1 7 0 0x0 -1 "RTCT"»
+      «pin (0,-800) (-20,0) 1 14 0 0x0 -1 "GND"»
+      «pin (700,600) (-50,0) 1 11 0 0x0 -1 "OUT"»
+      «pin (0,800) (-20,0) 1 13 0 0x0 -1 "VCC"»
+      «pin (-700,300) (50,0) 1 7 0 0x0 -1 "VREF"»
+    »
+  »
+  «component (3200,-100) 8 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (130,150) 1 7 0 0x1000000 -1 -1 "Rcs"»
+      «text (130,-150) 1 7 0 0x1000000 -1 -1 "0.1"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (2500,400) 2 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (80,0) 1 110 0 0x1000000 -1 -1 "Rcsf"»
+      «text (-80,0) 1 109 0 0x1000000 -1 -1 "100"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (1600,-200) 0 0
+    «symbol C
+      «type: C»
+      «description: Capacitor»
+      «shorted pins: false»
+      «line (0,200) (0,40) 0 0 0x1000000 -1 -1»
+      «line (0,-40) (0,-200) 0 0 0x1000000 -1 -1»
+      «rect (-130,-40) (130,-30) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-130,30) (130,40) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «text (100,150) 1 7 0 0x1000000 -1 -1 "Ccsf"»
+      «text (100,-150) 1 7 0 0x1000000 -1 -1 "1n"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (2900,800) 2 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (80,0) 1 110 0 0x1000000 -1 -1 "Rsource"»
+      «text (-80,0) 1 109 0 0x1000000 -1 -1 "10K"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (1900,800) 2 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (80,0) 1 110 0 0x1000000 -1 -1 "Rgate"»
+      «text (-80,0) 1 109 0 0x1000000 -1 -1 "15"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (-1100,200) 8 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (130,150) 1 7 0 0x1000000 -1 -1 "Rrt"»
+      «text (130,-150) 1 7 0 0x1000000 -1 -1 "5.6K"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (-1100,-700) 8 0
+    «symbol C
+      «type: C»
+      «description: Capacitor»
+      «shorted pins: false»
+      «line (0,200) (0,40) 0 0 0x1000000 -1 -1»
+      «line (0,-40) (0,-200) 0 0 0x1000000 -1 -1»
+      «rect (-130,-40) (130,-30) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-130,30) (130,40) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «text (180,150) 1 7 0 0x1000000 -1 -1 "Cct"»
+      «text (180,-150) 1 7 0 0x1000000 -1 -1 "2.2n"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (-2100,-300) 8 0
+    «symbol C
+      «type: C»
+      «description: Capacitor»
+      «shorted pins: false»
+      «line (0,200) (0,40) 0 0 0x1000000 -1 -1»
+      «line (0,-40) (0,-200) 0 0 0x1000000 -1 -1»
+      «rect (-130,-40) (130,-30) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-130,30) (130,40) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «text (180,150) 1 7 0 0x1000000 -1 -1 "Cref"»
+      «text (180,-150) 1 7 0 0x1000000 -1 -1 "100n"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (4100,2000) 6 0
+    «symbol
+      «type: D»
+      «description: Autogenerated symbol»
+      «library file: |.MODEL Dmbr20100ct d IS=0.000210108 RS=0.0123882 N=2 EG=0.817576 XTI=0.500001 BV=100 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=0 KF=0 AF=1»
+      «shorted pins: false»
+      «line (100,80) (-100,80) 0 0 0x1000000 -1 -1»
+      «line (0,200) (0,80) 0 0 0x1000000 -1 -1»
+      «line (0,-200) (0,-70) 0 0 0x1000000 -1 -1»
+      «triangle (0,80) (100,-70) (-100,-70) 0 0 0x1000000 0x2000000 -1 -1»
+      «text (-100,0) 1 46 0 0x1000000 -1 -1 "Dboost"»
+      «text (100,0) 1 45 0 0x1000000 -1 -1 "Dmbr20100ct"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "A"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "K"»
+    »
+  »
+  «component (1300,2000) 2 0
+    «symbol L
+      «type: L»
+      «description: Inductor»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-200) (0,-180) 0 0 0x1000000 -1 -1»
+      «coil (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (80,0) 1 110 0 0x1000000 -1 -1 "Lboost"»
+      «text (-80,0) 1 109 0 0x1000000 -1 -1 "220µ"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (-800,1700) 0 0
+    «symbol C
+      «type: C»
+      «description: Capacitor»
+      «shorted pins: false»
+      «line (0,200) (0,40) 0 0 0x1000000 -1 -1»
+      «line (0,-40) (0,-200) 0 0 0x1000000 -1 -1»
+      «rect (-130,-40) (130,-30) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-130,30) (130,40) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «text (100,150) 1 7 0 0x1000000 -1 -1 "Cin"»
+      «text (100,-150) 1 7 0 0x1000000 -1 -1 "100µ"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (-2900,1700) 0 0
+    «symbol V
+      «type: V»
+      «description: Independent Voltage Source»
+      «shorted pins: false»
+      «line (0,-130) (0,-200) 0 0 0x1000000 -1 -1»
+      «line (0,200) (0,130) 0 0 0x1000000 -1 -1»
+      «rect (-25,77) (25,73) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-2,50) (2,100) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-25,-73) (25,-77) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «ellipse (-130,130) (130,-130) 0 0 0 0x1000000 0x1000000 -1 -1»
+      «text (100,150) 1 7 0 0x1000000 -1 -1 "Vin"»
+      «text (100,-150) 1 7 0 0x1000000 -1 -1 "{Vin}"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (-2200,2000) 2 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (80,0) 1 110 0 0x1000000 -1 -1 "Rin"»
+      «text (-80,0) 1 109 0 0x1000000 -1 -1 "50m"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (-1400,2000) 2 0
+    «symbol L
+      «type: L»
+      «description: Inductor»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-200) (0,-180) 0 0 0x1000000 -1 -1»
+      «coil (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (80,0) 1 110 0 0x1000000 -1 -1 "Lin"»
+      «text (-80,0) 1 109 0 0x1000000 -1 -1 "1µ"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (4800,1200) 0 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (100,150) 1 7 0 0x1000000 -1 -1 "Rfbt"»
+      «text (100,-150) 1 7 0 0x1000000 -1 -1 "5.2K"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (4800,0) 0 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (100,150) 1 7 0 0x1000000 -1 -1 "Rfbadj"»
+      «text (100,-150) 1 7 0 0x1000000 -1 -1 "{Rfbadj}"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (4800,-1800) 0 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (100,150) 1 7 0 0x1000000 -1 -1 "Rfbb"»
+      «text (100,-150) 1 7 0 0x1000000 -1 -1 "1.3K"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (3100,-1500) 2 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (80,0) 1 110 0 0x1000000 -1 -1 "Rcomp"»
+      «text (-80,0) 1 109 0 0x1000000 -1 -1 "12K"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (1800,-1500) 2 0
+    «symbol C
+      «type: C»
+      «description: Capacitor»
+      «shorted pins: false»
+      «line (0,200) (0,40) 0 0 0x1000000 -1 -1»
+      «line (0,-40) (0,-200) 0 0 0x1000000 -1 -1»
+      «rect (-130,-40) (130,-30) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-130,30) (130,40) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «text (130,0) 1 110 0 0x1000000 -1 -1 "Ccomp"»
+      «text (-130,0) 1 109 0 0x1000000 -1 -1 "68n"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (2400,-2100) 2 0
+    «symbol C
+      «type: C»
+      «description: Capacitor»
+      «shorted pins: false»
+      «line (0,200) (0,40) 0 0 0x1000000 -1 -1»
+      «line (0,-40) (0,-200) 0 0 0x1000000 -1 -1»
+      «rect (-130,-40) (130,-30) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-130,30) (130,40) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «text (130,0) 1 110 0 0x1000000 -1 -1 "Chf"»
+      «text (-130,0) 1 109 0 0x1000000 -1 -1 "2.2n"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (6200,-100) 0 0
+    «symbol C2
+      «type: C»
+      «description: Polarized Capacitor»
+      «shorted pins: false»
+      «line (0,200) (0,38) 0 0 0x1000000 -1 -1»
+      «line (0,-15) (0,-200) 0 0 0x1000000 -1 -1»
+      «line (150,38) (-150,38) 0 0 0x1000000 -1 -1»
+      «rect (25,102) (75,98) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (48,75) (52,125) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «arc3p (150,-50) (-150,-56) (0,-306) 0 0 0x1000000 -1 -1»
+      «text (100,150) 1 7 0 0x1000000 -1 -1 "Cout"»
+      «text (100,-150) 1 7 0 0x1000000 -1 -1 "100µ"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (7900,-100) 0 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (100,150) 1 7 0 0x1000000 -1 -1 "Rloadmin"»
+      «text (100,-150) 1 7 0 0x1000000 -1 -1 "3.3K"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (1000,-2500) 0 0
+    «symbol
+      «type: QP»
+      «description: Autogenerated symbol»
+      «library file: |.model BC558 PNP(IS=1.8E-14 BF=260 VAF=65 IKF=0.12 ISE=1.8E-14 NE=1.5 BR=4.5 VAR=25 IKR=0.1 ISC=1.8E-14 NC=1.5 RB=20 IRB=1E-4 RBM=5 RE=0.3 RC=0.5 CJE=1.2E-11 VJE=0.75 MJE=0.33 TF=4.5E-10 XTF=3 VTF=4 ITF=0.1 CJC=8.5E-12 VJC=0.65 MJC=0.33 XCJC=0.6 TR=5E-8 XTB=1.5 EG=1.11 XTI=3)»
+      «shorted pins: false»
+      «line (100,180) (-10,70) 0 0 0x1000000 -1 -1»
+      «line (-10,-70) (100,-180) 0 0 0x1000000 -1 -1»
+      «line (-20,0) (-100,0) 0 0 0x1000000 -1 -1»
+      «line (100,180) (100,200) 0 0 0x1000000 -1 -1»
+      «line (100,-200) (100,-180) 0 0 0x1000000 -1 -1»
+      «rect (-20,100) (-10,-100) 0 0 0 0x1000000 0x1000000 -1 0 -1»
+      «triangle (-5,75) (50,110) (30,130) 0 0 0x1000000 0x3000000 -1 -1»
+      «text (200,200) 1 7 0 0x1000000 -1 -1 "Qss"»
+      «text (200,-200) 1 7 0 0x1000000 -1 -1 "BC558"»
+      «pin (100,-200) (0,0) 1 0 0 0x0 -1 "C"»
+      «pin (-100,0) (0,0) 1 0 0 0x0 -1 "B"»
+      «pin (100,200) (0,0) 1 0 0 0x0 -1 "E"»
+    »
+  »
+  «component (300,-2800) 0 0
+    «symbol C
+      «type: C»
+      «description: Capacitor»
+      «shorted pins: false»
+      «line (0,200) (0,40) 0 0 0x1000000 -1 -1»
+      «line (0,-40) (0,-200) 0 0 0x1000000 -1 -1»
+      «rect (-130,-40) (130,-30) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-130,30) (130,40) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «text (100,150) 1 7 0 0x1000000 -1 -1 "Css"»
+      «text (100,-150) 1 7 0 0x1000000 -1 -1 "560n"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (-200,-2500) 2 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (80,0) 1 110 0 0x1000000 -1 -1 "Rss"»
+      «text (-80,0) 1 109 0 0x1000000 -1 -1 "10K"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (-1100,-1900) 4 0
+    «symbol
+      «type: QN»
+      «description: Autogenerated symbol»
+      «library file: |.model BC548C NPN(Is=7.049f Xti=3 Eg=1.11 Vaf=54.76 Bf=543.1 Ise=78.17f Ne=1.479 Ikf=24.96m Nk=.5381 Xtb=1.5 Br=1.2 Isc=27.51f Nc=1.775 Ikr=3.321 Rc=.9706 Cjc=4.25p Mjc=.3147 Vjc=.5697 Fc=.5 Cje=11.5p Mje=.6715 Vje=.5 Tr=10n Tf=410.7p Itf=1.12 Xtf=26.19 Vtf=10)»
+      «shorted pins: false»
+      «line (100,180) (-10,70) 0 0 0x1000000 -1 -1»
+      «line (-10,-70) (100,-180) 0 0 0x1000000 -1 -1»
+      «line (-20,0) (-100,0) 0 0 0x1000000 -1 -1»
+      «line (100,-200) (100,-180) 0 0 0x1000000 -1 -1»
+      «line (100,180) (100,200) 0 0 0x1000000 -1 -1»
+      «rect (-20,100) (-10,-100) 0 0 0 0x1000000 0x1000000 -1 0 -1»
+      «triangle (100,-180) (65,-125) (45,-145) 0 0 0x1000000 0x3000000 -1 -1»
+      «text (650,50) 1 71 0 0x1000000 -1 -1 "Qslope"»
+      «text (750,300) 1 71 0 0x1000000 -1 -1 "BC548C"»
+      «pin (100,200) (0,0) 1 0 0 0x0 -1 "C"»
+      «pin (-100,0) (0,0) 1 0 0 0x0 -1 "B"»
+      «pin (100,-200) (0,0) 1 0 0 0x0 -1 "E"»
+    »
+  »
+  «component (6800,2000) 2 0
+    «symbol V
+      «type: V»
+      «description: Independent Voltage Source»
+      «shorted pins: false»
+      «line (0,-130) (0,-200) 0 0 0x1000000 -1 -1»
+      «line (0,200) (0,130) 0 0 0x1000000 -1 -1»
+      «rect (-25,77) (25,73) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-2,50) (2,100) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-25,-73) (25,-77) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «ellipse (-130,130) (130,-130) 0 0 0 0x1000000 0x1000000 -1 -1»
+      «text (130,0) 1 110 0 0x1000000 -1 -1 "Vout"»
+      «text (-130,0) 1 109 0 0x1000000 -1 -1 "0"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (3700,-3800) 2 0
+    «symbol SW
+      «type: S»
+      «description: Voltage Controlled Switch»
+      «shorted pins: false»
+      «line (-136,100) (-200,100) 0 0 0x1000000 -1 -1»
+      «line (-136,100) (-121,89) 0 0 0x1000000 -1 -1»
+      «line (-136,-100) (-200,-100) 0 0 0x1000000 -1 -1»
+      «line (-165,91) (-165,61) 0 0 0x1000000 -1 -1»
+      «line (-180,76) (-150,76) 0 0 0x1000000 -1 -1»
+      «line (-180,-76) (-150,-76) 0 0 0x1000000 -1 -1»
+      «line (-136,-100) (-121,-89) 0 0 0x1000000 -1 -1»
+      «line (0,200) (0,105) 0 0 0x1000000 -1 -1»
+      «line (0,-200) (0,-105) 0 0 0x1000000 -1 -1»
+      «line (94,-45) (15,60) 0 0 0x1000000 -1 -1»
+      «ellipse (-150,-150) (150,150) 0 0 0 0x1000000 0x1000000 -1 -1»
+      «ellipse (-25,55) (25,105) 0 0 0 0x1000000 0x1000000 -1 -1»
+      «ellipse (-25,-105) (25,-55) 0 0 0 0x1000000 0x1000000 -1 -1»
+      «text (100,-200) 1 103 0 0x1000000 -1 -1 "SWstep"»
+      «text (100,650) 1 103 0 0x1000000 -1 -1 "MySW"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+      «pin (-200,100) (0,0) 1 0 0 0x0 -1 "+C"»
+      «pin (-200,-100) (0,0) 1 0 0 0x0 -1 "-C"»
+    »
+  »
+  «component (3700,-4200) 2 0
+    «symbol V
+      «type: V»
+      «description: Independent Voltage Source»
+      «shorted pins: false»
+      «line (0,-130) (0,-200) 0 0 0x1000000 -1 -1»
+      «line (0,200) (0,130) 0 0 0x1000000 -1 -1»
+      «rect (-25,77) (25,73) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-2,50) (2,100) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-25,-73) (25,-77) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «ellipse (-130,130) (130,-130) 0 0 0 0x1000000 0x1000000 -1 -1»
+      «text (-242,171) 1 103 0 0x1000000 -1 -1 "Vstep"»
+      «text (697,802) 1 103 0 0x1000000 -1 -1 "PULSE 0 1 15m 10n 10n 15m"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (4800,-4500) 0 0
+    «symbol R1
+      «type: R»
+      «description: Resistor(UK Style Symbol)»
+      «shorted pins: false»
+      «line (0,-200) (0,-150) 0 0 0x1000000 -1 -1»
+      «line (0,150) (0,200) 0 0 0x1000000 -1 -1»
+      «rect (50,-150) (-50,150) 0 0 0 0x1000000 0x2000000 -1 0 -1»
+      «text (50,150) 1 7 0 0x1000000 -1 -1 "Rload2"»
+      «text (50,-150) 1 7 0 0x1000000 -1 -1 "{Rload2}"»
+      «pin (0,200) (0,0) 1 64 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 64 0 0x0 -1 "-"»
+    »
+  »
+  «component (7700,-4500) 0 0
+    «symbol R1
+      «type: R»
+      «description: Resistor(UK Style Symbol)»
+      «shorted pins: false»
+      «line (0,-200) (0,-150) 0 0 0x1000000 -1 -1»
+      «line (0,150) (0,200) 0 0 0x1000000 -1 -1»
+      «rect (50,-150) (-50,150) 0 0 0 0x1000000 0x2000000 -1 0 -1»
+      «text (50,250) 1 7 0 0x1000000 -1 -1 "Rload1"»
+      «text (0,-250) 1 7 0 0x1000000 -1 -1 "{Rload1}"»
+      «pin (0,200) (0,0) 1 64 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 64 0 0x0 -1 "-"»
+    »
+  »
+  «component (6600,-3800) 2 0
+    «symbol SW
+      «type: S»
+      «description: Voltage Controlled Switch»
+      «shorted pins: false»
+      «line (-136,100) (-200,100) 0 0 0x1000000 -1 -1»
+      «line (-136,100) (-121,89) 0 0 0x1000000 -1 -1»
+      «line (-136,-100) (-200,-100) 0 0 0x1000000 -1 -1»
+      «line (-165,91) (-165,61) 0 0 0x1000000 -1 -1»
+      «line (-180,76) (-150,76) 0 0 0x1000000 -1 -1»
+      «line (-180,-76) (-150,-76) 0 0 0x1000000 -1 -1»
+      «line (-136,-100) (-121,-89) 0 0 0x1000000 -1 -1»
+      «line (0,200) (0,105) 0 0 0x1000000 -1 -1»
+      «line (0,-200) (0,-105) 0 0 0x1000000 -1 -1»
+      «line (94,-45) (15,60) 0 0 0x1000000 -1 -1»
+      «ellipse (-150,-150) (150,150) 0 0 0 0x1000000 0x1000000 -1 -1»
+      «ellipse (-25,55) (25,105) 0 0 0 0x1000000 0x1000000 -1 -1»
+      «ellipse (-25,-105) (25,-55) 0 0 0 0x1000000 0x1000000 -1 -1»
+      «text (100,-200) 1 103 0 0x1000000 -1 -1 "SWload"»
+      «text (100,1000) 1 103 0 0x1000000 -1 -1 "MySWload"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+      «pin (-200,100) (0,0) 1 0 0 0x0 -1 "+C"»
+      «pin (-200,-100) (0,0) 1 0 0 0x0 -1 "-C"»
+    »
+  »
+  «component (6600,-4200) 2 0
+    «symbol V
+      «type: V»
+      «description: Independent Voltage Source»
+      «shorted pins: false»
+      «line (0,-130) (0,-200) 0 0 0x1000000 -1 -1»
+      «line (0,200) (0,130) 0 0 0x1000000 -1 -1»
+      «rect (-25,77) (25,73) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-2,50) (2,100) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «rect (-25,-73) (25,-77) 0 0 0 0x1000000 0x3000000 -1 0 -1»
+      «ellipse (-130,130) (130,-130) 0 0 0 0x1000000 0x1000000 -1 -1»
+      «text (-242,171) 1 103 0 0x1000000 -1 -1 "VmaxIout"»
+      «text (697,1052) 1 103 0 0x1000000 -1 -1 "PULSE 0 1 20m 10n 10n 5m"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (-500,-4900) 0 0
+    «symbol
+      «type: D»
+      «description: Autogenerated symbol»
+      «library file: |.MODEL D1n5822rl d IS=0.00028701 RS=0.0391772 N=1.49609 EG=0.646618 XTI=0.5 BV=40 IBV=0.002 CJO=4.82267e-10 VJ=1.5 M=0.521445 FC=0.5 TT=0 KF=0 AF=1»
+      «shorted pins: false»
+      «line (100,80) (-100,80) 0 0 0x1000000 -1 -1»
+      «line (0,200) (0,80) 0 0 0x1000000 -1 -1»
+      «line (0,-200) (0,-70) 0 0 0x1000000 -1 -1»
+      «triangle (0,80) (100,-70) (-100,-70) 0 0 0x1000000 0x2000000 -1 -1»
+      «text (100,200) 1 7 0 0x1000000 -1 -1 "TVS1"»
+      «text (200,-750) 1 39 0 0x1000000 -1 -1 "D1n5822rl"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "A"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "K"»
+    »
+  »
+  «component (-500,-5600) 0 0
+    «symbol
+      «type: D»
+      «description: Autogenerated symbol»
+      «library file: |.MODEL D1n5822rl d IS=0.00028701 RS=0.0391772 N=1.49609 EG=0.646618 XTI=0.5 BV=40 IBV=0.002 CJO=4.82267e-10 VJ=1.5 M=0.521445 FC=0.5 TT=0 KF=0 AF=1»
+      «shorted pins: false»
+      «line (100,80) (-100,80) 0 0 0x1000000 -1 -1»
+      «line (0,200) (0,80) 0 0 0x1000000 -1 -1»
+      «line (0,-200) (0,-70) 0 0 0x1000000 -1 -1»
+      «triangle (0,80) (100,-70) (-100,-70) 0 0 0x1000000 0x2000000 -1 -1»
+      «text (150,-250) 1 7 0 0x1000000 -1 -1 "TVS2"»
+      «text (100,-200) 1 7 2 0x1000000 -1 -1 "D1n5822rl"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "A"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "K"»
+    »
+  »
+  «component (7200,-300) 0 0
+    «symbol 1N5364B
+      «type: X»
+      «description: Machine generated symbol for D1N5364BRL»
+      «library file: |.SUBCKT d1n5364brl 2 1\nD1 2 1 MD1\n.MODEL MD1 D IS=1.53614e-17 N=1 XTI=1 RS=0.1 CJO=1e-11 TT=1e-08\nR 1 2 MDR 5.02e+07\n.MODEL MDR RES (TC1=0 TC2=0)\nRZ 2 3 8.71503\nIZG 4 3 0.1728\nR4 4 3 500\nD3 3 4 MD3\n.MODEL MD3 D IS=2.5e-12 N=1.32555 XTI=0 EG=0.1\nD2 5 4 MD2\n.MODEL MD2 D IS=2.5e-12 N=1.59062 XTI=0 EG=0.1\nEV1 1 5 6 0 1\nIBV 0 6 0.001\nRBV 6 0 MDRBV 32531.6\n.MODEL MDRBV RES (TC1=8.79e-08)\n.ENDS d1n5364brl»
+      «shorted pins: false»
+      «line (-150,150) (-100,200) 7 0 0x1000000 -1 -1»
+      «line (-100,200) (100,200) 7 0 0x1000000 -1 -1»
+      «line (100,200) (150,250) 7 0 0x1000000 -1 -1»
+      «line (0,-200) (0,0) 7 0 0x1000000 -1 -1»
+      «line (0,400) (0,200) 7 0 0x1000000 -1 -1»
+      «triangle (-100,0) (0,200) (100,0) 7 0 0x1000000 0x2000000 -1 -1»
+      «text (-244,-50) 1 15 0 0x1000000 -1 -1 "Z1"»
+      «text (250,86) 1 47 0 0x1000000 -1 -1 "D1N5364BRL"»
+      «pin (0,-200) (0,0) 1 15 0 0x0 -1 "2"»
+      «pin (0,400) (0,0) 1 15 0 0x0 -1 "1"»
+    »
+  »
+  «component (2000,400) 2 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (80,0) 1 110 2 0x1000000 -1 -1 "Rcsadj"»
+      «text (-80,0) 1 109 0 0x1000000 -1 -1 "{Rcsadj}"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «component (1900,1400) 2 0
+    «symbol D
+      «type: D»
+      «description: Silicon Diode»
+      «library file: Diode.txt»
+      «shorted pins: false»
+      «line (100,80) (-100,80) 0 0 0x1000000 -1 -1»
+      «line (0,200) (0,80) 0 0 0x1000000 -1 -1»
+      «line (0,-200) (0,-70) 0 0 0x1000000 -1 -1»
+      «triangle (0,80) (100,-70) (-100,-70) 0 0 0x1000000 0x2000000 -1 -1»
+      «text (100,0) 1 110 0 0x1000000 -1 -1 "D1"»
+      «text (-100,0) 1 109 0 0x1000000 -1 -1 "1N4148"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "A"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "K"»
+    »
+  »
+  «component (3000,1400) 0 0
+    «symbol IRF730PbF
+      «type: X»
+      «description: Machine generated symbol for IRF3205»
+      «library file: |.SUBCKT irf3205 1 2 3\nM1 9 7 8 8 MM L=100u W=100u\n.MODEL MM NMOS LEVEL=1 IS=1e-32 VTO=3.73234 LAMBDA=0 KP=95.6501 CGSO=3.64213e-05 CGDO=3.70824e-07\nRS 8 3 0.00550387\nD1 3 1 MD\n.MODEL MD D IS=3.83979e-08 RS=0.00445428 N=1.48671 BV=55 IBV=0.00025 EG=1 XTI=2.99617 TT=0.0001 CJO=3.67939e-09 VJ=1.02405 M=0.469188 FC=0.5\nRDS 3 1 2.2e+06\nRD 9 1 0.0001\nRG 2 7 3.97088\nD2 4 5 MD1\n.MODEL MD1 D IS=1e-32 N=50 CJO=4.94117e-09 VJ=0.598326 M=0.650772 FC=1e-08\nD3 0 5 MD2\n.MODEL MD2 D IS=1e-10 N=0.433451 RS=3e-06\nRL 5 10 1\nFI2 7 9 VFI2 -1\nVFI2 4 0 0\nEV16 10 0 9 7 1\nCAP 11 10 4.94117e-09\nFI1 7 9 VFI1 -1\nVFI1 11 6 0\nRCAP 6 10 1\nD4 0 6 MD3\n.MODEL MD3 D IS=1e-10 N=0.433451\n.ENDS irf3205»
+      «shorted pins: false»
+      «line (-200,200) (-200,-200) 7 0 0x1000000 -1 -1»
+      «line (-200,-200) (-400,-200) 7 0 0x1000000 -1 -1»
+      «line (-100,250) (-100,150) 7 0 0x1000000 -1 -1»
+      «line (-100,50) (-100,-50) 7 0 0x1000000 -1 -1»
+      «line (-100,-150) (-100,-250) 7 0 0x1000000 -1 -1»
+      «line (-100,-200) (200,-200) 7 0 0x1000000 -1 -1»
+      «line (100,-200) (100,0) 7 0 0x1000000 -1 -1»
+      «line (100,0) (-100,0) 7 0 0x1000000 -1 -1»
+      «line (200,-400) (200,-50) 7 0 0x1000000 -1 -1»
+      «line (200,200) (-100,200) 7 0 0x1000000 -1 -1»
+      «line (200,50) (200,400) 7 0 0x1000000 -1 -1»
+      «line (150,50) (250,50) 7 0 0x1000000 -1 -1»
+      «ellipse (300,-300) (-300,300) 0 7 0 0x1000000 0x2000000 -1 -1»
+      «triangle (-100,0) (0,-50) (0,50) 7 0 0x1000000 0x2000000 -1 -1»
+      «triangle (200,50) (150,-50) (250,-50) 7 0 0x1000000 0x2000000 -1 -1»
+      «text (-300,350) 1 0 0 0x1000000 -1 -1 "Q1"»
+      «text (400,0) 1 32 0 0x1000000 -1 -1 "IRF3205"»
+      «pin (200,400) (20,0) 1 15 0 0x0 -1 "1"»
+      «pin (-400,-200) (-20,0) 1 15 0 0x0 -1 "2"»
+      «pin (200,-400) (0,0) 1 15 0 0x0 -1 "3"»
+    »
+  »
+  «component (-1600,-1500) 2 0
+    «symbol R
+      «type: R»
+      «description: Resistor(USA Style Symbol)»
+      «shorted pins: false»
+      «line (0,200) (0,180) 0 0 0x1000000 -1 -1»
+      «line (0,-180) (0,-200) 0 0 0x1000000 -1 -1»
+      «zigzag (-80,180) (80,-180) 0 0 0 0x1000000 -1 -1»
+      «text (80,0) 1 110 0 0x1000000 -1 -1 "Rslope"»
+      «text (-80,0) 1 109 0 0x1000000 -1 -1 "2.7K"»
+      «pin (0,200) (0,0) 1 0 0 0x0 -1 "+"»
+      «pin (0,-200) (0,0) 1 0 0 0x0 -1 "-"»
+    »
+  »
+  «net (3200,-400) 1 13 0 "GND"»
+  «net (1600,-400) 1 13 0 "GND"»
+  «net (1000,800) 1 14 0 "Vpwm"»
+  «net (1000,400) 1 14 0 "Vcs"»
+  «net (0,-700) 1 13 0 "GND"»
+  «net (-1300,-300) 1 11 0 "Vrtct"»
+  «net (-1100,600) 1 14 0 "Vref"»
+  «net (-1100,-1200) 1 13 0 "GND"»
+  «net (-800,1200) 1 13 0 "GND"»
+  «net (3200,2000) 1 14 0 "Vdrain"»
+  «net (4800,-2300) 1 13 0 "GND"»
+  «net (3300,400) 1 7 0 "Vsense"»
+  «net (0,2000) 1 14 0 "Vin"»
+  «net (7900,2100) 1 14 0 "Vout"»
+  «net (1100,-400) 1 14 0 "Vcomp"»
+  «net (1100,-3200) 1 13 0 "GND"»
+  «net (2500,1200) 1 14 0 "Vgate"»
+  «net (6200,2000) 1 14 0 "Vkathode"»
+  «net (2100,-3800) 1 11 0 "Vout"»
+  «net (4000,-4100) 1 7 0 "GND"»
+  «net (2100,-5300) 1 13 0 "GND"»
+  «net (6900,-4100) 1 7 0 "GND"»
+  «net (-500,-5900) 1 13 0 "GND"»
+  «net (-500,-4600) 1 14 0 "Vin"»
+  «net (-700,-5300) 1 11 0 "Vpwm"»
+  «net (1000,0) 1 14 0 "Vfb"»
+  «net (-2000,-1500) 1 11 0 "Vcs"»
+  «junction (7900,2000)»
+  «junction (7200,2000)»
+  «junction (7200,-2200)»
+  «junction (6800,-4100)»
+  «junction (6200,2000)»
+  «junction (6200,-2200)»
+  «junction (4800,2000)»
+  «junction (4800,-900)»
+  «junction (4800,-2200)»
+  «junction (4800,-3800)»
+  «junction (4800,-5100)»
+  «junction (3900,-4100)»
+  «junction (3700,-900)»
+  «junction (3700,-1500)»
+  «junction (3200,2000)»
+  «junction (3200,1800)»
+  «junction (3200,800)»
+  «junction (3200,400)»
+  «junction (2500,1200)»
+  «junction (2500,800)»
+  «junction (1600,400)»
+  «junction (1300,800)»
+  «junction (1100,-1500)»
+  «junction (1100,-2100)»
+  «junction (1100,-3100)»
+  «junction (300,-2500)»
+  «junction (0,2000)»
+  «junction (-500,-5300)»
+  «junction (-800,2000)»
+  «junction (-800,1300)»
+  «junction (-800,-100)»
+  «junction (-1100,500)»
+  «junction (-1100,-100)»
+  «junction (-1100,-300)»
+  «junction (-1100,-1100)»
+  «junction (-1200,-2500)»
+  «junction (-2100,500)»
+  «wire (2600,1200) (2500,1200) "Vgate"»
+  «wire (2500,1200) (2500,800) "Vgate"»
+  «wire (3100,800) (3200,800) "Vsense"»
+  «wire (2500,800) (2700,800) "Vgate"»
+  «wire (3200,400) (3200,100) "Vsense"»
+  «wire (3200,800) (3200,1000) "Vsense"»
+  «wire (3200,800) (3200,400) "Vsense"»
+  «wire (3200,400) (2700,400) "Vsense"»
+  «wire (1600,400) (1600,0) "Vcs"»
+  «wire (3200,-300) (3200,-400) "GND"»
+  «wire (1300,800) (1000,800) "Vpwm"»
+  «wire (2500,800) (2100,800) "Vgate"»
+  «wire (1000,400) (700,400) "Vcs"»
+  «wire (1000,800) (700,800) "Vpwm"»
+  «wire (0,-700) (0,-600) "GND"»
+  «wire (-1100,500) (-1100,600) "Vref"»
+  «wire (-1100,500) (-1100,400) "Vref"»
+  «wire (-1100,-900) (-1100,-1100) "GND"»
+  «wire (-1100,-100) (-1100,-300) "Vrtct"»
+  «wire (-1300,-300) (-1100,-300) "Vrtct"»
+  «wire (-2100,-500) (-2100,-1100) "GND"»
+  «wire (-2100,500) (-2100,-100) "Vref"»
+  «wire (-1100,-1200) (-1100,-1100) "GND"»
+  «wire (-2100,-1100) (-1100,-1100) "GND"»
+  «wire (4300,2000) (4800,2000) "Vkathode"»
+  «wire (3200,2000) (3900,2000) "Vdrain"»
+  «wire (-2400,2000) (-2900,2000) "N01"»
+  «wire (-800,2000) (-1200,2000) "Vin"»
+  «wire (-1600,2000) (-2000,2000) "N02"»
+  «wire (-2900,2000) (-2900,1900) "N01"»
+  «wire (-800,1300) (-800,1200) "GND"»
+  «wire (-800,2000) (-800,1900) "Vin"»
+  «wire (-2900,1500) (-2900,1300) "GND"»
+  «wire (-2900,1300) (-800,1300) "GND"»
+  «wire (-800,1500) (-800,1300) "GND"»
+  «wire (4800,-2200) (4800,-2300) "GND"»
+  «wire (4800,1000) (4800,200) "N03"»
+  «wire (4800,-900) (4800,-1600) "Vfb"»
+  «wire (2900,-1500) (2000,-1500) "N04"»
+  «wire (3700,-900) (1400,-900) "Vfb"»
+  «wire (4800,-200) (4800,-900) "Vfb"»
+  «wire (1400,-900) (1400,0) "Vfb"»
+  «wire (1000,0) (700,0) "Vfb"»
+  «wire (700,-400) (1100,-400) "Vcomp"»
+  «wire (2600,-2100) (3700,-2100) "Vfb"»
+  «wire (3700,-1500) (3700,-900) "Vfb"»
+  «wire (4800,-900) (3700,-900) "Vfb"»
+  «wire (1600,-1500) (1100,-1500) "Vcomp"»
+  «wire (1100,-400) (1100,-1500) "Vcomp"»
+  «wire (3700,-2100) (3700,-1500) "Vfb"»
+  «wire (3700,-1500) (3300,-1500) "Vfb"»
+  «wire (3200,400) (3300,400) "Vsense"»
+  «wire (-1100,-300) (-1100,-500) "Vrtct"»
+  «wire (-1100,0) (-1100,-100) "Vrtct"»
+  «wire (3200,1800) (3200,1500) "Vdrain"»
+  «wire (0,1000) (0,2000) "Vin"»
+  «wire (4800,2000) (4800,1400) "Vkathode"»
+  «wire (0,2000) (-800,2000) "Vin"»
+  «wire (7900,-300) (7900,-2200) "GND"»
+  «wire (7200,-2200) (6200,-2200) "GND"»
+  «wire (6200,100) (6200,2000) "Vkathode"»
+  «wire (6200,-2200) (6200,-300) "GND"»
+  «wire (6200,-2200) (4800,-2200) "GND"»
+  «wire (4800,-2000) (4800,-2200) "GND"»
+  «wire (7900,2000) (7900,100) "Vout"»
+  «wire (-1100,500) (-2100,500) "Vref"»
+  «wire (300,-2500) (900,-2500) "N05"»
+  «wire (-2700,500) (-2700,-2500) "Vref"»
+  «wire (-2100,500) (-2700,500) "Vref"»
+  «wire (1100,-2700) (1100,-3100) "GND"»
+  «wire (1100,-1500) (1100,-2100) "Vcomp"»
+  «wire (1100,-2100) (1100,-2300) "Vcomp"»
+  «wire (1100,-3100) (300,-3100) "GND"»
+  «wire (300,-2600) (300,-2500) "N05"»
+  «wire (0,-2500) (300,-2500) "N05"»
+  «wire (300,-3100) (300,-3000) "GND"»
+  «wire (1100,-3200) (1100,-3100) "GND"»
+  «wire (-800,-100) (-1100,-100) "Vrtct"»
+  «wire (-1200,-2500) (-400,-2500) "Vref"»
+  «wire (1100,-2100) (2200,-2100) "Vcomp"»
+  «wire (4800,2000) (6200,2000) "Vkathode"»
+  «wire (-1100,500) (-700,500) "Vref"»
+  «wire (7200,2000) (7900,2000) "Vout"»
+  «wire (7900,2100) (7900,2000) "Vout"»
+  «wire (6200,2000) (6600,2000) "Vkathode"»
+  «wire (4800,-4300) (4800,-3800) "N06"»
+  «wire (3600,-4000) (3500,-4000) "N07"»
+  «wire (3500,-4000) (3500,-4200) "N07"»
+  «wire (3900,-4100) (3900,-4000) "GND"»
+  «wire (3800,-4000) (3900,-4000) "GND"»
+  «wire (4000,-4100) (3900,-4100) "GND"»
+  «wire (3900,-4200) (3900,-4100) "GND"»
+  «wire (2100,-5300) (2100,-5100) "GND"»
+  «wire (4800,-5100) (4800,-4700) "GND"»
+  «wire (7700,-4700) (7700,-5100) "GND"»
+  «wire (7700,-3800) (7700,-4300) "N08"»
+  «wire (6500,-4000) (6400,-4000) "N09"»
+  «wire (6400,-4000) (6400,-4200) "N09"»
+  «wire (6800,-4100) (6800,-4000) "GND"»
+  «wire (6700,-4000) (6800,-4000) "GND"»
+  «wire (6900,-4100) (6800,-4100) "GND"»
+  «wire (6800,-4200) (6800,-4100) "GND"»
+  «wire (4800,-3800) (6400,-3800) "N06"»
+  «wire (7700,-3800) (6800,-3800) "N08"»
+  «wire (4800,-3800) (3900,-3800) "N06"»
+  «wire (4800,-5100) (7700,-5100) "GND"»
+  «wire (2100,-5100) (4800,-5100) "GND"»
+  «wire (2100,-3800) (3500,-3800) "Vout"»
+  «wire (1100,2000) (0,2000) "Vin"»
+  «wire (3200,2000) (1500,2000) "Vdrain"»
+  «wire (-500,-4700) (-500,-4600) "Vin"»
+  «wire (-500,-5300) (-500,-5100) "Vpwm"»
+  «wire (-500,-5900) (-500,-5800) "GND"»
+  «wire (-500,-5300) (-700,-5300) "Vpwm"»
+  «wire (-500,-5400) (-500,-5300) "Vpwm"»
+  «wire (7200,100) (7200,2000) "Vout"»
+  «wire (7000,2000) (7200,2000) "Vout"»
+  «wire (7200,-500) (7200,-2200) "GND"»
+  «wire (7900,-2200) (7200,-2200) "GND"»
+  «wire (1600,400) (1000,400) "Vcs"»
+  «wire (2300,400) (2200,400) "N10"»
+  «wire (1800,400) (1600,400) "Vcs"»
+  «wire (2500,1200) (2300,1200) "Vgate"»
+  «wire (1700,1400) (1500,1200) "Vpwm"»
+  «wire (1300,1200) (1300,800) "Vpwm"»
+  «wire (1700,800) (1300,800) "Vpwm"»
+  «wire (2300,1200) (2100,1400) "Vgate"»
+  «wire (1500,1200) (1300,1200) "Vpwm"»
+  «wire (3200,2000) (3200,1800) "Vdrain"»
+  «wire (1400,0) (1000,0) "Vfb"»
+  «wire (-1000,-1900) (-800,-1900) "Vrtct"»
+  «wire (-800,-1900) (-800,-100) "Vrtct"»
+  «wire (-700,-100) (-800,-100) "Vrtct"»
+  «wire (-1200,-2100) (-1200,-2500) "Vref"»
+  «wire (-1400,-1500) (-1200,-1500) "N11"»
+  «wire (-2000,-1500) (-1800,-1500) "Vcs"»
+  «wire (-1200,-2500) (-2700,-2500) "Vref"»
+  «wire (-1200,-1500) (-1200,-1700) "N11"»
+  «text (3300,-6000) 1 7 0 0x1000000 -1 -1 "ï»¿.param Vin=12"»
+  «text (3300,-6200) 1 7 0 0x1000000 -1 -1 "ï»¿.param Rfbadj=10K"»
+  «text (-3150,-4000) 1 7 0 0x1000000 -1 -1 "ï»¿.tran 0 30m 0 10Âµ uic"»
+  «text (500,3150) 1 7 1 0x1000000 -1 -1 "ï»¿.optons reltol=10 lteraion=3.5 relref=sigglobal gear2"»
+  «text (500,2950) 1 7 1 0x1000000 -1 -1 "ï»¿.optons reltol=1 lteraion=3.5 relref=sigglobal traponly"»
+  «text (490,2760) 1 7 1 0x1000000 -1 -1 "ï»¿.optons reltol=0.001 lteraion=10 relref=alllocal gear2only"»
+  «text (-3150,-4300) 1 7 0 0x1000000 -1 -1 "ï»¿.options reltol=1m"»
+  «text (-3150,-4900) 1 7 0 0x1000000 -1 -1 "ï»¿.options vntol=1Âµ"»
+  «text (-3150,-5050) 1 7 0 0x1000000 -1 -1 "ï»¿.options abstol=10n"»
+  «text (-3150,-5200) 1 7 0 0x1000000 -1 -1 "ï»¿.options chgtol=10f"»
+  «text (-3150,-5350) 1 7 0 0x1000000 -1 -1 "ï»¿.options stepgmin"»
+  «text (-3150,-5500) 1 7 0 0x1000000 -1 -1 "ï»¿.options gmin=1e-9"»
+  «text (-3150,-5650) 1 7 0 0x1000000 -1 -1 "ï»¿.options itl1=1000"»
+  «text (-3150,-5800) 1 7 0 0x1000000 -1 -1 "ï»¿.options itl2=1000"»
+  «text (-3150,-5950) 1 7 0 0x1000000 -1 -1 "ï»¿.options itl3=1000"»
+  «text (-3150,-4450) 1 7 0 0x1000000 -1 -1 "ï»¿.options lterarion=10"»
+  «text (-3150,-4600) 1 7 0 0x1000000 -1 -1 "ï»¿.options relref=alllocal"»
+  «text (-3150,-4750) 1 7 0 0x1000000 -1 -1 "ï»¿.options gear2only"»
+  «text (2020,-4810) 1 7 0 0x1000000 -1 -1 "ï»¿.param Rload1=10"»
+  «text (2100,-3250) 1 7 0 0x1000000 -1 -1 "ï»¿.model MySW SW(Ron=1m Roff=1Meg Vt=0.7 Vh=0.2)"»
+  «text (4100,-5300) 1 7 0 0x1000000 -1 -1 "ï»¿.model MySWload SW(Ron=1m Roff=1e6 Vt=0.7 Vh=0.2)"»
+  «text (2020,-4960) 1 7 0 0x1000000 -1 -1 "ï»¿.param Rload2=3.3K"»
+  «text (5350,-5950) 1 7 0 0x1000000 -1 -1 "ï»¿.plot V(Vin) V(Vout) I(Vout)"»
+  «text (5350,-6100) 1 7 0 0x1000000 -1 -1 "ï»¿.plot V(Vgate) I(Lboost) V(Vsense) V(Vcs)"»
+  «text (2500,-6000) 1 7 1 0x1000000 -1 -1 "ï»¿.save all"»
+  «text (3300,-6400) 1 7 0 0x1000000 -1 -1 "ï»¿.param Rcsadj=1m"»
+»
+
