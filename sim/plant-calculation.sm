@@ -4,7 +4,7 @@
   <settings ppi="120">
     <identity>
       <id>ff6a062e-171c-49c3-a6da-59ce64c20292</id>
-      <revision>7</revision>
+      <revision>9</revision>
     </identity>
     <calculation>
       <precision>4</precision>
@@ -30,10 +30,10 @@
     </dependencies>
   </settings>
   <regions type="content">
-    <region left="0" top="0" width="684" height="38" color="#000000" fontSize="20">
+    <region left="0" top="0" width="624" height="38" color="#000000" fontSize="20">
       <text lang="eng" fontFamily="Arial" fontSize="10">
         <content>
-          <p style="font-size: 20px; font-weight: bold;">DC to DC Boost Converter 30V@1A@30W w/ UC3843</p>
+          <p style="font-size: 20px; font-weight: bold;">DC to DC Boost Converter 30V@30W w/ UC3843</p>
         </content>
       </text>
     </region>
@@ -727,6 +727,52 @@
         <input>
           <e type="operand">Choosen</e>
         </input>
+      </math>
+    </region>
+    <region left="198" top="945" width="82" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">L</e>
+          <e type="operand">220</e>
+          <e type="operand" style="unit">μH</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="279" top="945" width="93" height="29" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">C.out</e>
+          <e type="operand">68</e>
+          <e type="operand" style="unit">μF</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="369" top="954" width="292" height="48" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">Q.factor</e>
+          <e type="operand">1</e>
+          <e type="operand" style="unit">Ω</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operand">0.61</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">C.out</e>
+          <e type="operand">L</e>
+          <e type="operator" args="2">/</e>
+          <e type="function" args="1">sqrt</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">:</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">0.2168</e>
+        </result>
       </math>
     </region>
     <region left="0" top="1008" width="161" height="23" color="#000000" fontSize="10" isBreakable="false">
