@@ -1,0 +1,68 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "a503cd61-1cdf-4d5b-8e4b-bb1eaad479a8")
+	(paper "A4")
+	(title_block
+		(date "2026-12-17")
+		(rev "A")
+		(company "Author: Ygor K.")
+	)
+	(lib_symbols)
+	(hierarchical_label "Vin"
+		(shape input)
+		(at 43.18 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0d80f49d-9dca-4484-a170-07843e2c471c")
+	)
+	(hierarchical_label "Vsense"
+		(shape input)
+		(at 165.1 40.64 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "331a68d6-2269-4c31-a802-d977b8ddc03f")
+	)
+	(hierarchical_label "GND"
+		(shape passive)
+		(at 46.99 166.37 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "379f0356-8108-4a1d-9b60-e075d36c8128")
+	)
+	(hierarchical_label "Vout"
+		(shape input)
+		(at 257.81 39.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "98ff919f-1f3e-4bf3-8b08-5cb610339fe9")
+	)
+	(hierarchical_label "Vpwm"
+		(shape output)
+		(at 124.46 41.91 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cf9e9294-12bd-4ffc-9390-ac22775c9c9b")
+	)
+)

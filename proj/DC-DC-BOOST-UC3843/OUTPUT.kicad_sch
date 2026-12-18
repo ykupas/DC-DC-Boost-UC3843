@@ -1,0 +1,35 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "0ba771b8-92ff-46b4-8de1-a14047616df0")
+	(paper "A4")
+	(title_block
+		(date "2026-12-17")
+		(rev "A")
+		(company "Author: Ygor K.")
+	)
+	(lib_symbols)
+	(hierarchical_label "GND"
+		(shape passive)
+		(at 45.72 52.07 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1192f1aa-27d2-4030-b992-088e0ae870df")
+	)
+	(hierarchical_label "Vout"
+		(shape input)
+		(at 45.72 44.45 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8823936c-5fdb-4508-b488-6abf918247cf")
+	)
+)
